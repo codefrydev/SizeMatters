@@ -157,6 +157,8 @@
        npx tailwindcss@3.4.17 --content index.html --minify -o tailwind.css -->
   <link href="tailwind.css" rel="stylesheet">
 
+  <!-- Google Analytics, see https://github.com/codefrydev/codefrydev.github.io/blob/main/static/js/measure.js -->
+  <script src="/js/measure.min.js" data-app="Size Matters" defer></script>
   <!-- Deferred Analytics & Tracking -->
   <script type="text/javascript">
     (function() {
@@ -167,18 +169,7 @@
         if (trackingLoaded) return;
         trackingLoaded = true;
 
-        // 1. Load Google Analytics (gtag.js)
-        const gaScript = document.createElement('script');
-        gaScript.async = true;
-        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-VM01Q3R43D';
-        document.head.appendChild(gaScript);
-
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-VM01Q3R43D');
-
-        // 2. Load Microsoft Clarity
+        // Microsoft Clarity
         (function(c,l,a,r,i,t,y){
           c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
           t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
@@ -1037,6 +1028,11 @@
     const quizRevealTrivia = document.getElementById('quizRevealTrivia');
     const btnNextQuizQuestion = document.getElementById('btnNextQuizQuestion');
     const quizDifficultyBadge = document.getElementById('quizDifficultyBadge');
+
+    // --- What people use. Never the names they type in ---
+    function used(action, detail) {
+      window.cfdMeasure?.('tool_action', { action_name: action, action_detail: detail || '' });
+    }
 
     // --- Safe Icon Refresh ---
     function refreshIcons() {
@@ -1964,6 +1960,7 @@
         stopTour();
       } else {
         startTour();
+        used('tour');
       }
     });
 
@@ -2130,6 +2127,7 @@
       const isCorrect = selectedItem.id === correctItem.id;
 
       quizRevealBox.classList.remove('hidden');
+      used('quiz_answer', isCorrect ? 'right' : 'wrong');
 
       if (isCorrect) {
         state.quizScore += 100;
@@ -2199,8 +2197,8 @@
     }
 
     tabBtnExplore.addEventListener('click', () => switchTab('explore'));
-    tabBtnCompare.addEventListener('click', () => switchTab('compare'));
-    tabBtnQuiz.addEventListener('click', () => switchTab('quiz'));
+    tabBtnCompare.addEventListener('click', () => { switchTab('compare'); used('open_3d_fit'); });
+    tabBtnQuiz.addEventListener('click', () => { switchTab('quiz'); used('open_quiz'); });
 
     // --- URL State & Sharing ---
     function updateUrlState() {
@@ -2211,12 +2209,14 @@
         if (state.sideBySideFocusId) {
           url.searchParams.set('focus', state.sideBySideFocusId);
         }
-        window.history.replaceState({}, '', url.toString());
+        // Google Analytics listens on history itself and would count every change as one more page view
+        History.prototype.replaceState.call(window.history, {}, '', url.toString());
       } catch (e) {}
     }
 
     btnShareLink.addEventListener('click', () => {
       updateUrlState();
+      window.cfdMeasure?.('share', { method: 'link', content_type: 'comparison', item_id: state.activePreset });
       const shareUrl = window.location.href;
       navigator.clipboard.writeText(shareUrl).then(() => {
         showToast('Direct link copied to clipboard!');
@@ -2245,6 +2245,7 @@
     // --- Event Listeners ---
     presetSelect.addEventListener('change', (e) => {
       loadPreset(e.target.value);
+      used('theme', e.target.value);
     });
 
     btnReloadPreset.addEventListener('click', () => {
@@ -2295,6 +2296,7 @@
       }
       valInput.classList.remove('border-red-500');
 
+      used('add_item');
       const finalValue = rawVal * mult;
       if (!isFinite(finalValue) || finalValue <= 0) {
         valInput.classList.add('border-red-500', 'shake-error');
@@ -2370,6 +2372,7 @@
     // View Mode Toggles
     btnOverlapping.addEventListener('click', () => {
       state.viewMode = 'overlapping';
+      used('view', 'concentric');
       btnOverlapping.className = 'px-2.5 py-1 rounded-md md:rounded-full transition-all text-xs flex items-center gap-1.5 bg-blue-600 text-white shadow-sm cursor-pointer';
       btnSideBySide.className = 'px-2.5 py-1 rounded-md md:rounded-full transition-all text-xs flex items-center gap-1.5 text-slate-400 hover:text-white cursor-pointer';
       btnOverlapping.setAttribute('aria-pressed', 'true');
@@ -2381,6 +2384,7 @@
 
     btnSideBySide.addEventListener('click', () => {
       state.viewMode = 'side-by-side';
+      used('view', 'side_by_side');
       btnSideBySide.className = 'px-2.5 py-1 rounded-md md:rounded-full transition-all text-xs flex items-center gap-1.5 bg-blue-600 text-white shadow-sm cursor-pointer';
       btnOverlapping.className = 'px-2.5 py-1 rounded-md md:rounded-full transition-all text-xs flex items-center gap-1.5 text-slate-400 hover:text-white cursor-pointer';
       btnSideBySide.setAttribute('aria-pressed', 'true');
