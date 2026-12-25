@@ -3,15 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Size Matters — Interactive Scale Visualizer</title>
+  <title>Size Matters: Universe Size Comparison Maker, Free Online</title>
+  <meta name="description" content="Compare the size of anything on one true scale: atoms, animals, buildings, planets and stars. Add your own objects, see how many fit inside each other in 3D, and take the quiz. Free, no signup.">
+  <link rel="canonical" href="https://codefrydev.in/SizeMatters/">
+  <meta name="theme-color" content="#030712">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CodeFryDev">
+  <meta property="og:url" content="https://codefrydev.in/SizeMatters/">
+  <meta property="og:title" content="Size Matters: Universe Size Comparison Maker, Free Online">
+  <meta property="og:description" content="Compare the size of anything on one true scale: atoms, animals, buildings, planets and stars. Add your own objects, see how many fit inside each other in 3D, and take the quiz. Free, no signup.">
+  <meta property="og:image" content="https://codefrydev.in/SizeMatters/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Size Matters", "alternateName": "Universe size comparison maker", "url": "https://codefrydev.in/SizeMatters/", "description": "Compare the size of anything on one true scale: atoms, animals, buildings, planets and stars. Add your own objects, see how many fit inside each other in 3D, and take the quiz. Free, no signup.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://codefrydev.in/SizeMatters/og.jpg", "featureList": ["Seven ready-made scales, from protons to the largest stars", "Add your own objects with any size and unit", "3D view of how many of one thing fit inside another", "Size quiz", "Share a comparison with a link"], "publisher": {"@type": "Organization", "name": "CodeFryDev", "url": "https://codefrydev.in/"}}</script>
   
   <!-- Modern Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- The fonts may come later: the page does not wait for them -->
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
   
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Only the icons that are used here. Any other one is fetched from lucide when it is needed. -->
+  <script src="icons.js" defer></script>
   <style>
     body {
       margin: 0;
@@ -137,6 +153,9 @@
       border: 1px solid rgba(51, 65, 85, 0.65);
     }
   </style>
+  <!-- Built from the class names in this file. After using a new one, run:
+       npx tailwindcss@3.4.17 --content index.html --minify -o tailwind.css -->
+  <link href="tailwind.css" rel="stylesheet">
 
   <!-- Deferred Analytics & Tracking -->
   <script type="text/javascript">
